@@ -7,6 +7,7 @@ type Props = {
   currentValue: number;
   onIncBtnClick: () => void;
   onResetBtnClick: () => void;
+  onSetSettingMode: () => void;
 };
 
 export function CounterPanel({
@@ -16,6 +17,7 @@ export function CounterPanel({
   currentValue,
   onIncBtnClick,
   onResetBtnClick,
+  onSetSettingMode,
 }: Props) {
   return (
     <div className="panel">
@@ -43,6 +45,9 @@ export function CounterPanel({
           onClick={onResetBtnClick}
         >
           Reset
+        </Button>
+        <Button onClick={onSetSettingMode} buttonType="metal">
+          Set
         </Button>
       </div>
     </div>

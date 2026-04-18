@@ -38,7 +38,7 @@ const initialFromLS = readInitialFromLocalStorage();
 function App() {
   const [startValue, setStartValue] = useState(initialFromLS.startValue);
   const [maxValue, setMaxValue] = useState(initialFromLS.maxValue);
-  const [isSettingMode, setIsSettingMode] = useState(true);
+  const [isSettingMode, setIsSettingMode] = useState(false);
   const [currentValue, setCurrentValue] = useState(initialFromLS.startValue);
 
   useEffect(() => {
@@ -73,27 +73,34 @@ function App() {
   function handleResetBtnClick() {
     setCurrentValue(startValue);
   }
+
+  function handleSetSettingMode() {
+    setIsSettingMode(true);
+  }
   return (
     <AppLayout>
-      <CounterSettings
-        isIncorrectMax={isIncorrectMax}
-        maxValue={maxValue}
-        onChangeMaxValue={handleMaxValue}
-        isIncorrectStart={isIncorrectStart}
-        startValue={startValue}
-        onChangeStartValue={handleChangeStartValue}
-        isSettingMode={isSettingMode}
-        onSetBtnClick={handleSetBtnClick}
-      />
-      <div className="connector"></div>
-      <CounterPanel
-        isIncorrectValue={isIncorrectValue}
-        isMaxValue={isMaxValue}
-        currentValue={currentValue}
-        isSettingMode={isSettingMode}
-        onIncBtnClick={handleIncBtnClick}
-        onResetBtnClick={handleResetBtnClick}
-      />
+      {isSettingMode ? (
+        <CounterSettings
+          isIncorrectMax={isIncorrectMax}
+          maxValue={maxValue}
+          onChangeMaxValue={handleMaxValue}
+          isIncorrectStart={isIncorrectStart}
+          startValue={startValue}
+          onChangeStartValue={handleChangeStartValue}
+          isSettingMode={isSettingMode}
+          onSetBtnClick={handleSetBtnClick}
+        />
+      ) : (
+        <CounterPanel
+          isIncorrectValue={isIncorrectValue}
+          isMaxValue={isMaxValue}
+          currentValue={currentValue}
+          isSettingMode={isSettingMode}
+          onIncBtnClick={handleIncBtnClick}
+          onResetBtnClick={handleResetBtnClick}
+          onSetSettingMode={handleSetSettingMode}
+        />
+      )}
     </AppLayout>
   );
 }
